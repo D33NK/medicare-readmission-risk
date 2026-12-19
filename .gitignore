@@ -1,0 +1,6 @@
+# Large or regenerable local data; the small real extracts and results ARE committed.
+data/*.parquet
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
