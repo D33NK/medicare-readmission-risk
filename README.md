@@ -102,14 +102,6 @@ tests/                             metric correctness, SQL rendering, leakage gu
 
 **Week 4: dashboard and story.** Replace the demo data, finish the Results table and interpretation, record a three-minute walkthrough, and write the limitations section in your own words. Push to GitHub with a clean commit history.
 
-## How to talk about it
-
-Lead with one sentence of result and one of method, then go where the interviewer goes.
-
-For consulting and applied-AI teams (BCG X), lead with the capacity question and the hospital payment index: a model is useful when it changes who the care team calls, and the payment index is the kind of benchmark a client would pay for. For policy research (Mathematica), lead with the cohort definition and how it differs from the CMS Hospital-Wide Readmission measure, the pre-specified analysis plan, the competing-risk handling, and the subgroup calibration. For fintech and credit risk, lead with calibration and drift: the out-of-time test is a model-monitoring story, and recalibration-in-the-large is the same move as adjusting a PD model to a new default rate. For clinical data companies (Tempus), lead with OMOP: concept IDs, visit types, ICD-9 source codes, episode logic, and point-in-time feature construction from longitudinal claims.
-
-This project covers SQL, a clean predictive pipeline, and evaluation rigor well. It does not cover causal inference, NLP, genomics, or production deployment, so if a role leans on one of those, expect follow-up questions there.
-
 ## Limitations
 
 The data are synthetic, so no finding here describes real beneficiaries. The readmission definition is simplified relative to CMS: all-cause, no planned-readmission exclusions, no risk adjustment for hospital, and no requirement of continuous fee-for-service enrollment. Condition groups are prefix-based approximations of Elixhauser. Patients with several index stays contribute more than once (handled in the bootstrap, not in fitting). Permutation importance is predictive, not causal. The payment data are hospital-level aggregates with CMS suppression of small cells, so the index says nothing about individual patients.
