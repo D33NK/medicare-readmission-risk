@@ -1,0 +1,33 @@
+# Edit gcp_project, then run: python -m medrisk.pipeline schema
+gcp_project: medrisk-portfolio
+work_dataset: medrisk          # created in your project; holds all derived tables
+location: US
+max_gb_billed: 200             # hard cap per job; the public datasets fit inside the 1 TB/month free tier
+
+sources:
+  omop: bigquery-public-data.cms_synthetic_patient_data_omop   # DE-SynPUF in OMOP CDM v5.2 (synthetic, patient-level)
+  cms: bigquery-public-data.cms_medicare                        # real CMS aggregate payment data
+
+# Checked against the BigQuery copy of SynPUF on 2026-12-18:
+#   * there is NO visit_occurrence table; stays are rebuilt from inpatient-claim
+#     diagnosis rows in condition_occurrence (condition_type_concept_id below)
+#   * procedure_occurrence's date column is truncated to `procedure_dat`
+columns:
+  condition_start: condition_start_date
+  condition_end: condition_end_date
+  drug_start: drug_exposure_start_date
+  procedure_date: procedure_dat
+
+claim_types:
+  inpatient: 38000200     # "Inpatient header - 1st position": 8.3M dx rows, 1.33M claims
+  outpatient: 38000230    # "Outpatient header - 1st position": all other claims (outpatient + carrier)
+
+cohort:
+  index_start: "2008-07-01"    # first eligible admission; leaves a full lookback window inside the data
+  lookback_days: 180
+  followup_days: 30
+
+model:
+  random_state: 7
+  n_bootstrap: 500       # Python bootstrap (local path)
+  bq_bootstrap: 200      # SQL Poisson bootstrap replicates (in-warehouse path)

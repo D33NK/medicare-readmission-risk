@@ -1,0 +1,196 @@
+{
+  "data_source": "bigquery",
+  "pipeline": "in-warehouse (BigQuery ML + SQL evaluation)",
+  "chosen_model": "gbm",
+  "models_compared": [
+    "gbm",
+    "logistic"
+  ],
+  "gbm_status": "trained and compared",
+  "calibration_method": "platt (pre-specified), fitted on validation by Newton-Raphson in SQL",
+  "importance_method": "BigQuery ML global explanation (boosted trees, mean |contribution| to log-odds)",
+  "split_sizes": {
+    "train": 618624,
+    "valid": 205827,
+    "test": 204836
+  },
+  "valid_auc": {
+    "gbm": 0.6430730478951243,
+    "logistic": 0.6389134336768203
+  },
+  "test": {
+    "chosen_uncalibrated": {
+      "n": 204836,
+      "events": 16119,
+      "base_rate": 0.07869222207034005,
+      "mean_pred": 0.12685571920425082,
+      "o_to_e": 0.6203285320044272,
+      "auc": 0.6399760861570813,
+      "auprc": 0.1311472962687705,
+      "brier": 0.07345049976246196,
+      "brier_skill": -0.01311374762603168,
+      "ece": 0.0481634971339122,
+      "cal_slope": 1.7859870538700056,
+      "cal_intercept": -0.5350055055297823
+    },
+    "chosen_platt": {
+      "n": 204836,
+      "events": 16119,
+      "base_rate": 0.07869222207034005,
+      "mean_pred": 0.07907786412953098,
+      "o_to_e": 0.995123261567177,
+      "auc": 0.6399760861570813,
+      "auprc": 0.1311472962687705,
+      "brier": 0.07109987637130447,
+      "brier_skill": 0.019308752980152777,
+      "ece": 0.0027753215870636935,
+      "cal_slope": 0.9867956979069836,
+      "cal_intercept": -0.005420695517169023
+    }
+  },
+  "bootstrap_auc": {
+    "gbm": {
+      "auc": 0.6399760861570813,
+      "ci_lo": 0.6356480585321557,
+      "ci_hi": 0.6441092151399567
+    },
+    "logistic": {
+      "auc": 0.6371438037188085,
+      "ci_lo": 0.6329764124894982,
+      "ci_hi": 0.6414336437516096
+    },
+    "difference": {
+      "pair": "gbm - logistic",
+      "estimate": 0.0028322824382728262,
+      "ci_lo": 0.0012468719378836424,
+      "ci_hi": 0.004399664070164122
+    }
+  },
+  "bootstrap_method": "Poisson bootstrap over patients, 200 replicates, in SQL",
+  "platt_params": {
+    "a": 0.9842874083003347,
+    "b": 1.8098853264744923
+  },
+  "out_of_time": {
+    "train_years": "<=2009",
+    "test_year": 2010,
+    "model": "logistic",
+    "before_update": {
+      "auc": 0.6042762437531329,
+      "n": 53271,
+      "base_rate": 0.040378442304443166,
+      "mean_pred": 0.07318095063736686,
+      "o_to_e": 0.5517616531729755,
+      "brier": 0.0397505241932402
+    },
+    "after_intercept_update": {
+      "auc": 0.6042762437531329,
+      "n": 53271,
+      "base_rate": 0.040378442304443166,
+      "mean_pred": 0.040995948181113795,
+      "o_to_e": 0.9849373924968746,
+      "brier": 0.03851240927736903
+    },
+    "logit_shift": -0.619195799101349
+  },
+  "subgroups": [
+    {
+      "group": "age_band",
+      "level": "<65",
+      "n": 33721,
+      "base_rate": 0.0834791376293696,
+      "auc": 0.634617241370987,
+      "o_to_e": 1.009689539095955
+    },
+    {
+      "group": "age_band",
+      "level": "65-74",
+      "n": 67307,
+      "base_rate": 0.07236988723312605,
+      "auc": 0.6473273641447191,
+      "o_to_e": 0.9691448129775767
+    },
+    {
+      "group": "age_band",
+      "level": "75-84",
+      "n": 64567,
+      "base_rate": 0.07968466863877921,
+      "auc": 0.6368956614413701,
+      "o_to_e": 1.0033049557724447
+    },
+    {
+      "group": "age_band",
+      "level": "85+",
+      "n": 39241,
+      "base_rate": 0.08378991361076456,
+      "auc": 0.6329932730843586,
+      "o_to_e": 1.00986677937561
+    },
+    {
+      "group": "sex",
+      "level": "female",
+      "n": 117035,
+      "base_rate": 0.07783141795189602,
+      "auc": 0.6368772701540435,
+      "o_to_e": 0.9857669542190168
+    },
+    {
+      "group": "sex",
+      "level": "male",
+      "n": 87801,
+      "base_rate": 0.07983963736176079,
+      "auc": 0.6439931322063087,
+      "o_to_e": 1.0075497786285263
+    },
+    {
+      "group": "dis_year",
+      "level": "2008",
+      "n": 53334,
+      "base_rate": 0.12794840064499205,
+      "auc": 0.5972453877987136,
+      "o_to_e": 1.3753963685636739
+    },
+    {
+      "group": "dis_year",
+      "level": "2009",
+      "n": 98231,
+      "base_rate": 0.07272653235740273,
+      "auc": 0.6246842224699075,
+      "o_to_e": 0.9093963615844635
+    },
+    {
+      "group": "dis_year",
+      "level": "2010",
+      "n": 53271,
+      "base_rate": 0.04037844230444302,
+      "auc": 0.6073185834881182,
+      "o_to_e": 0.6362485927240635
+    }
+  ],
+  "cohort_profile": [
+    {
+      "dis_year": 2008,
+      "index_stays": 269446,
+      "patients": 202064,
+      "readmit_rate": 0.1278
+    },
+    {
+      "dis_year": 2009,
+      "index_stays": 491018,
+      "patients": 375327,
+      "readmit_rate": 0.0731
+    },
+    {
+      "dis_year": 2010,
+      "index_stays": 268823,
+      "patients": 236301,
+      "readmit_rate": 0.0404
+    },
+    {
+      "dis_year": null,
+      "index_stays": 1029287,
+      "patients": 677261,
+      "readmit_rate": 0.0789
+    }
+  ]
+}
